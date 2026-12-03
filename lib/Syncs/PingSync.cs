@@ -242,18 +242,6 @@ public class PingSync : Sync
         if (packet == null) return;
         DateTime nowUtc = DateTime.UtcNow;
 
-        if (packet is ForwardPingPacket fwd && !string.IsNullOrEmpty(fwd.TargetId))
-        {
-            RecordSent(GetOrCreateStats(fwd.TargetId), nowUtc, byteCount);
-            return;
-        }
-
-        if (packet is BackwardPingPacket bwd && !string.IsNullOrEmpty(bwd.TargetId))
-        {
-            RecordSent(GetOrCreateStats(bwd.TargetId), nowUtc, byteCount);
-            return;
-        }
-
         foreach (string playerId in _players)
         {
             RecordSent(GetOrCreateStats(playerId), nowUtc, byteCount);
