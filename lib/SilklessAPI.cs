@@ -49,7 +49,7 @@ public static class SilklessAPI
 
             Directory.CreateDirectory(Path.Combine(Paths.BepInExRootPath, "logs"));
             StatsLogListener statsLogListener = new(Path.Combine(Paths.BepInExRootPath, "logs", "Stats.log"));
-            BepInEx.Logging.Logger.Listeners.Add(statsLogListener);
+            StatsLogListener.StatsLogger.LogEvent += statsLogListener.LogEvent;
 
             LogUtil.LogInfo("Initializing...", true);
 
