@@ -283,6 +283,11 @@ public static class SilklessAPI
     {
         try
         {
+            if (bytes == null || bytes.Length == 0)
+            {
+                LogUtil.LogDebug("Received empty packet!");
+                return;
+            }
             SilklessPacket packet = Deserialize(bytes);
             if (packet == null)
             {
