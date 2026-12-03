@@ -226,7 +226,9 @@ public class PingSync : Sync
                 $"Player {backwards_packet.ID} has round-trip latency {latency:F2} ms " +
                 $"(loss: {peerStats.GetPacketLossPercent():F1}%, " +
                 $"in: {peerStats.GetInboundBytesPerSecond(ThroughputWindowSeconds):F1} B/s, " +
-                $"out: {peerStats.GetOutboundBytesPerSecond(ThroughputWindowSeconds):F1} B/s)."
+                $"out: {peerStats.GetOutboundBytesPerSecond(ThroughputWindowSeconds):F1} B/s)." +
+                $"in: {peerStats.GetInboundPacketsPerSecond(ThroughputWindowSeconds):F1} packets/s, " +
+                $"out: {peerStats.GetOutboundPacketsPerSecond(ThroughputWindowSeconds):F1} packets/s)." 
             );
         }
         else
