@@ -174,7 +174,7 @@ public class PingSync : Sync
         SilklessAPI.SendPacket(packet);
 
         // Track ping packet sent to this target
-        PlayerPingStats stats = GetOrCreateStats(targetId);
+        //PlayerPingStats stats = GetOrCreateStats(targetId);
         //extra to remove
         //RecordSent(stats, nowUtc, EstimateSerializedSize(packet));
     }
@@ -184,10 +184,6 @@ public class PingSync : Sync
         string selfId = SilklessAPI.GetId();
         if (packet.TargetId == selfId)
         {
-            DateTime nowUtc = DateTime.UtcNow;
-            PlayerPingStats senderStats = GetOrCreateStats(packet.ID);
-            RecordReceived(senderStats, nowUtc, EstimateSerializedSize(packet));
-
             var reply = new BackwardPingPacket
             {
                 TargetId = packet.ID,
