@@ -14,6 +14,7 @@ public class ForwardPingPacket : SilklessPacket
 public class BackwardPingPacket : SilklessPacket
 {
     public string TargetId;
+    public string UserName;
     public int PingId;
 }
 
@@ -187,6 +188,7 @@ public class PingSync : Sync
             var reply = new BackwardPingPacket
             {
                 TargetId = packet.ID,
+                UserName = SilklessAPI.GetUsername(),
                 PingId = packet.PingId
             };
 
@@ -219,17 +221,18 @@ public class PingSync : Sync
             RecordPingResult(peerStats, nowUtc, acked: true);
 
             LogUtil.LogDebug(
-                $"Player {backwards_packet.ID} has round-trip latency {latency:F2} ms " +
+                $"Player {backwards_packet.UserName} has round-trip latency {latency:F2} ms " +
                 $"(loss: {peerStats.GetPacketLossPercent():F1}%, " +
                 $"in: {peerStats.GetInboundBytesPerSecond(ThroughputWindowSeconds):F1} B/s, " +
                 $"out: {peerStats.GetOutboundBytesPerSecond(ThroughputWindowSeconds):F1} B/s," +
                 $"in: {peerStats.GetInboundPacketsPerSecond(ThroughputWindowSeconds):F1} packets/s, " +
-                $"out: {peerStats.GetOutboundPacketsPerSecond(ThroughputWindowSeconds):F1} packets/s)." 
+                $"out: {peerStats.GetOutboundPacketsPerSecond(ThroughputWindowSeconds):F1} packets/s).",
+                false, StatsLogListener.StatsLogger
             );
         }
         else
         {
-            LogUtil.LogWarning($"Received backward ping packet with unknown PingId {backwards_packet.PingId} from player {backwards_packet.TargetId}.");
+            LogUtil.LogWarning($"Received backward ping packet with unknown PingId {backwards_packet.PingId} from player {backwards_packet.UserName}.");
         }
     }
     //extra functions

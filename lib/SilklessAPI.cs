@@ -1,12 +1,12 @@
-﻿using System;
+﻿using BepInEx;
+using BepInEx.Logging;
+using SilklessLib.Connectors;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using BepInEx.Logging;
-using SilklessLib.Connectors;
-using UnityEngine;
 
 namespace SilklessLib;
 
@@ -46,6 +46,10 @@ public static class SilklessAPI
             if (logger != null) LogUtil.ConsoleLogger = logger;
 
             if (Initialized) return true;
+
+            Directory.CreateDirectory(Path.Combine(Paths.BepInExRootPath, "logs"));
+            StatsLogListener statsLogListener = new(Path.Combine(Paths.BepInExRootPath, "logs", "Stats.log"));
+            BepInEx.Logging.Logger.Listeners.Add(statsLogListener);
 
             LogUtil.LogInfo("Initializing...", true);
 
@@ -194,7 +198,7 @@ public static class SilklessAPI
 
             LogUtil.LogDebug($"Sending packet with key={packet.GetType().Name} and id={_connector.GetId()}...");
 
-            packet.ID = _connector.GetId();
+            packet.ID = GetId();
             if (packet.timestamp == null)
             {
                 packet.timestamp = DateTime.UtcNow;
