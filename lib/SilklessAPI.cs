@@ -197,12 +197,21 @@ public static class SilklessAPI
             packet.ID = _connector.GetId();
             if (packet.timestamp == null)
             {
-                packet.timestamp = DateTime.Now;
+                packet.timestamp = DateTime.UtcNow;
             }
 
             byte[] bytes = Serialize(packet);
 
             if (!_connector.SendBytes(bytes)) return false;
+            //extra
+            try
+            {
+                OnPacketSent?.Invoke(packet, bytes.Length);
+            }
+            catch (Exception e)
+            {
+                LogUtil.LogError($"Error in OnPacketSent hook: {e}");
+            }
 
             LogUtil.LogDebug($"Sent packet with key={packet.GetType().Name} successfully.");
 
@@ -275,6 +284,15 @@ public static class SilklessAPI
             {
                 LogUtil.LogError("Could not deserialize packet!");
                 return;
+            }
+            //extra
+            try
+            {
+                OnPacketReceived?.Invoke(packet, bytes.Length);
+            }
+            catch (Exception e)
+            {
+                LogUtil.LogError($"Error in OnPacketReceived hook: {e}");
             }
 
             try
@@ -384,4 +402,7 @@ public static class SilklessAPI
     public static Action<string> OnPlayerJoin;
     public static Action<string> OnPlayerLeave;
     public static Action OnDisable;
+    //extra
+    public static Action<SilklessPacket, int> OnPacketSent;
+    public static Action<SilklessPacket, int> OnPacketReceived;
 }
